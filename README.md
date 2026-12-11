@@ -1,13 +1,27 @@
 # Two unstable self-similar profiles for the inviscid CCF equation
 
-This repository accompanies Vardan Grigoryants’ computer-assisted proof for two smooth odd profiles of the Córdoba–Córdoba–Fontelos equation. It contains the manuscript, frozen profile coefficients, interval bounds, Python verifiers and Lean proofs of the finite certificate inequalities. The intervals below are open. The count is algebraic in the weighted odd physical space after removing spatial dilation and blow-up-time translation.
+This repository accompanies Vardan Grigoryants’ computer-assisted proof for two smooth odd profiles of the Córdoba–Córdoba–Fontelos equation. The numerical verification grew out of the omnibias research workspace at Derivon and uses its interval arithmetic.
+
+[Read the paper](paper/ccf-profiles.pdf) · [Reproduce the proofs](#reproduce-the-certificate-arithmetic) · [Explore omnibias](https://omnibias.ai/) · [Derivon](https://derivon.ai/)
+
+The intervals below are open. The count is algebraic in the weighted odd physical space after removing spatial dilation and blow-up-time translation.
 
 | Profile | Similarity exponent \(\lambda\) | Physical growing rates \(\mu\) | Count |
 | --- | --- | --- | ---: |
 | CCF1 | (0.60573337334936, 0.60573402916168) | (0.36464227, 0.36585768) | 1 |
 | CCF2 | (0.47132422775378, 0.47132422777560) | (0.3384725380, 0.3440725382) and (0.7210983858, 0.7254983860) | 2 |
 
-All three eigenvalues are real and simple. The stationary enclosures are local in the normalized charts specified in the paper. [Compiled paper](paper/ccf-profiles.pdf) · [LaTeX source](paper/main.tex)
+All three eigenvalues are real and simple. The stationary enclosures are local in the normalized charts specified in the paper. [LaTeX source](paper/main.tex)
+
+## Clone from the portable Git bundle
+
+The bundle contains the complete Git history of this standalone repository, including the compiled paper and LaTeX source, Python verifiers, frozen profile and spectral data, the Lean project, and the omnibias interval arithmetic used by the verifiers. Clone the downloaded bundle from its containing directory.
+
+~~~sh
+git clone ccf-profile-certificates.bundle ccf-profile-certificates
+~~~
+
+The separate arXiv source archive can be generated with `make arxiv`.
 
 ## Reproduce the certificate arithmetic
 
@@ -67,6 +81,21 @@ The compiled paper is written to `paper/ccf-profiles.pdf`. The arXiv source arch
 
 Both certificate replays were run with the pinned numerical packages in an isolated CPython 3.11 environment. The CCF1 whole-line residual, exterior exclusion and 512-cell global metric were independently regenerated. The global metric returned negative index one and a strict Gram margin above 0.63983. For CCF2, fresh calculations reproduced the profile field, flux reduction, inverse projection, inertia, trial-plane tests and the 14,015-cell energy estimate. The interior-row smoke test integrated output 1328. These runs supplement the archived enclosures used by the fast replays. A complete fresh run of every stationary and spectral quadrature is outside the verification recorded here.
 
+## Use omnibias in your research
+
+Derivon develops omnibias, a Python toolkit for scientific machine learning. It provides forward spatial derivatives, differential operators for training PDE residuals, and differentiable decision layers for PyTorch, JAX, and Keras. The longer CCF checks use the two interval-arithmetic modules shipped in this repository, so the proof replays use the same arithmetic source as the certificates. [Quickstart](https://omnibias.ai/docs/quickstart/) · [Installation guide](https://omnibias.ai/docs/installation/) · [Star or contribute on GitHub](https://github.com/derivon-ai/omnibias)
+
+For your own projects, install the PyPI package that matches your backend or start with the pure-Python core.
+
+| Use | Install | PyPI |
+| --- | --- | --- |
+| Pure-Python core | `python -m pip install omnibias-core` | [omnibias-core](https://pypi.org/project/omnibias-core/) |
+| PyTorch | `python -m pip install omnibias-torch` | [omnibias-torch](https://pypi.org/project/omnibias-torch/) |
+| JAX | `python -m pip install omnibias-jax` | [omnibias-jax](https://pypi.org/project/omnibias-jax/) |
+| Keras | `python -m pip install omnibias-keras` | [omnibias-keras](https://pypi.org/project/omnibias-keras/) |
+
+For research collaborations, licensing, and integration support, contact Derivon. [derivon.ai](https://derivon.ai/) · [info@derivon.ai](mailto:info@derivon.ai)
+
 ## Source and attribution
 
-The numerical material was extracted from the omnibias CCF research workspace. Input digests are listed in [SHA256SUMS](SHA256SUMS). The repository includes the verified-arithmetic source used by the long checks. Original copyright notices and license texts are retained. The manuscript bibliography credits the earlier analytical and numerical work. [Notices](NOTICE) · [Numerical code license](LICENSE) · [Vendored arithmetic license](packages/omnibias-core/LICENSE)
+The manuscript bibliography credits the earlier analytical and numerical work. The software and numerical data retain their original copyright notices and licenses. [Citation metadata](CITATION.cff) · [Data checksums](SHA256SUMS) · [Notices](NOTICE) · [Numerical code license](LICENSE) · [Vendored arithmetic license](packages/omnibias-core/LICENSE)
