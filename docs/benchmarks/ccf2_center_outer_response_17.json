@@ -1,0 +1,11 @@
+{
+  "source_norm_upper": "[1.07212264598007397822e-13 +/- 3.55e-34]",
+  "jacobian_source_norm_upper": "[1.12838896948345267127e-15 +/- 2.07e-36]",
+  "absolute_variation_moment_upper": "[2.26166070506043935814e-17 +/- 2.04e-38]",
+  "density_weighted_peak_upper": "[6.09916945734817131994e-18 +/- 1.91e-39]",
+  "conditional_preconditioned_source_upper": "[4.88613861282246158343e-13 +/- 1.59e-34]",
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "source_anchor": "2^17",
+  "assumed_inverse_norm": 300,
+  "assumed_defect": "0.4"
+}

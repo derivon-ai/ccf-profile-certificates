@@ -1,0 +1,692 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Two unstable self-similar profiles for the inviscid Cordoba--Cordoba--Fontelos equation},pdfauthor={Vardan Grigoryants}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\title{Two unstable self-similar profiles for the inviscid\\
+C\'ordoba--C\'ordoba--Fontelos equation}
+\author{Vardan Grigoryants\\[-1pt]\small\href{mailto:info@derivon.ai}{\texttt{info@derivon.ai}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted proof of two smooth odd similarity profiles
+for the inviscid C\'ordoba--C\'ordoba--Fontelos equation on the line.
+Their similarity exponents lie near \(0.6057337\) and \(0.47132423\).
+After quotienting spatial dilation and time translation, their linearized
+generators have respectively one and two eigenvalues in the open right
+half-plane in a specified weighted odd space. All three eigenvalues are
+real and algebraically simple. The stationary argument contracts the
+integrated flux in a weighted log-density space. To count the growing
+modes, we combine local spectral enclosures with a dissipative quadratic
+form whose negative index bounds the total algebraic multiplicity.
+The local enclosures use a velocity integral equation for the first
+profile and a two-dimensional compression of the displacement generator
+for the second. The accompanying verification code and data specify the
+continuum error bounds, including the logarithmic kernel singularity and
+both infinite ends of the spatial domain.
+\end{abstract}
+
+\section{The equation and the two profiles}
+With the Hilbert transform convention
+\(\HH f(x)=\pi^{-1}\operatorname{pv}\int_{\R} f(t)/(x-t)\,\dd t\),
+write the inviscid equation in differentiated variables as
+\begin{equation}
+  \omega_t-u\omega_x=\omega\,\HH\omega,\qquad u_x=\HH\omega,\qquad u(t,0)=0 .
+  \label{eq:pde}
+\end{equation}
+It is the derivative of \(\theta_t-u\theta_x=0\) for \(\theta_x=\omega\)
+with the corresponding choice of additive constant. Finite-time singularity
+formation for the transport problem was proved by C\'ordoba, C\'ordoba
+and Fontelos \cite{ccf}. Eggers and Fontelos studied the selection of
+self-similar profiles \cite{eggers}. Numerical work of Wang and coauthors
+located an odd profile with a growth rate near \(0.36525\), and a second
+profile with a steeper spatial gradient \cite{wang1,wang2,wang3}.
+Those computations motivate the labels CCF1 and CCF2. Our input consists
+of independently evaluable numerical profiles and trial modes. Identifying
+a particular previously published fit with one of the enclosed roots
+would require an error bound for that fit in the corresponding chart.
+
+Let \(a=T-t>0\), \(y=x/a^{1+\lambda}\) and \(s=-\log a\). Seek
+\(\omega(t,x)=a^{-1}\Omega(y)\), \(u(t,x)=a^\lambda U(y)\).
+Put \(h=\HH\Omega\), \(U'=h\), \(U(0)=0\), and \(D=(1+\lambda)y-U\).
+Substitution gives \((1-h)\Omega+D\Omega'=0\). Since
+\(D'=1+\lambda-h\), this is equivalent for a smooth odd profile to
+\begin{equation}
+ D(y)\Omega(y)=\lambda\int_0^y\Omega(t)\,\dd t . \label{eq:flux}
+\end{equation}
+In particular each solution constructed below gives an exact solution of
+\eqref{eq:pde} with
+\(\|\omega(t)\|_\infty=\|\Omega\|_\infty/(T-t)\).
+
+\begin{theorem}\label{thm:main}
+There exist two smooth odd profiles solving \eqref{eq:flux}, with
+\(\Omega'(0)<0\), \(\Omega(y)<0\) for \(y>0\), and
+\(\Omega(y)\sim -A_\infty y^{-1/(1+\lambda)}\) as \(y\to+\infty\)
+for some \(A_\infty>0\). Their similarity exponents and all physical
+growth rates with positive real part satisfy the strict enclosures below.
+Growth is measured in similarity time \(s\).
+\[
+\begin{array}{c|l|l}
+ &\text{similarity exponent }\lambda &\text{physical growth rate }\mu\\ \hline
+ \mathrm{CCF1} &(0.60573337334936,\,0.60573402916168)
+                      &(0.36464227,\,0.36585768)\\
+ \mathrm{CCF2} &(0.47132422775378,\,0.47132422777560)
+                      &(0.3384725380,\,0.3440725382)\\
+                &     &(0.7210983858,\,0.7254983860)
+\end{array}
+\]
+For each profile, the weighted odd physical realization of
+Section~\ref{sec:generator} has one real, algebraically simple
+eigenvalue in each indicated growth interval and its imaginary axis is in the
+resolvent. Each profile is unique in the normalized ball certified in
+Section~\ref{sec:stationary}. The two profiles are distinct up to positive
+spatial dilation.
+\end{theorem}
+
+Spatial dilation replaces \(\Omega(y)\) by \(\Omega(cy)\) for \(c>0\)
+and leaves \(\lambda\) fixed. Thus the disjoint exponent enclosures give
+the last assertion. The uniqueness statement is local in a specified
+function space. The theorem counts the spectrum of an odd linearized
+generator. Nonlinear stability or instability manifolds would require
+additional dynamical estimates.
+
+Figure~\ref{fig:profiles} places the two numerical centers on a common
+spatial scale. Their peak heights illustrate the difference between the
+profiles before the interval corrections are applied.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{profiles.pdf}
+\caption{Archived numerical representatives on the positive half-line.
+The full view and the magnification at the crest show \(-\Omega\) against
+\(y/y_{\rm peak}\). Each horizontal axis is independently dilated to place
+the corresponding maximum at 1. Both panels use the original amplitudes.
+Table~\ref{tab:radii} bounds the distance from each center to an exact
+profile in its proof normalization.}
+\label{fig:profiles}
+\end{figure}
+
+\section{Stationarity from the integrated flux}\label{sec:stationary}
+On the positive half-line set \(\rho=-\Omega\), \(m=U/y\),
+\(M=h(0)\) and \(d=D/y\). Odd extension followed by one integration of
+the Hilbert kernel gives
+\begin{align}
+ m(y)&=\frac1\pi\int_0^\infty \rho(yv)
+          \log\left|\frac{1+v}{1-v}\right|\,\dd v,&
+ M&=\frac2\pi\int_0^\infty \rho(t)\,\frac{\dd t}{t}. \label{eq:kernel}
+\end{align}
+At a smooth simple origin zero, \eqref{eq:flux} implies
+\(d(0)=\lambda/2\), hence \(\lambda=2M-2\) and \(d=2M-1-m\).
+For positive drift, the logarithmic derivative of \eqref{eq:flux} is
+\begin{equation}
+  \partial_{\log y}\log(yd\rho)=\lambda/d. \label{eq:logflux}
+\end{equation}
+We impose the moment formula for \(\lambda\) at every trial density.
+It cancels the origin contribution in \(\lambda/d-2\) before integration.
+
+\paragraph{The two charts.}
+For CCF1 impose \(\rho(1/2)=1/20\), write \(q=\log(2y)\),
+\(g=\log(\rho/y)\) and \(W_1=1+\tfrac12\log(1+y^2)\).
+At the gauged reference \(g_c\), a perturbation \(u=g-g_c\)
+has \(u(0)=0\) in \(q\), and \(u/W_1\) extends continuously to both ends.
+Use the norm \(\|u/W_1\|_\infty\). Its flux map is
+\[
+  \mathcal T g=\log(1/10)+\log[d(1/2)/d(y)]
+     +\int_{1/2}^{y}(\lambda/d(t)-2)\,\frac{\dd t}{t}.
+\]
+For CCF2 write \(q=\log y\), \(W_2=1+\max(q,0)\),
+\(\rho(y)=\rho_c(y)\exp(W_2(q)v(q))\). Here \(v\) has
+finite limits at both ends, \(v(-\infty)=0\), and norm
+\(\|v\|_\infty\). This fixes the origin slope at that of the normalized
+coefficient fixture. Explicitly, the archived \((\bar\Omega,\bar\lambda)\)
+gives \(\rho_c=-(1+\bar\lambda/2)\bar\Omega/(\HH\bar\Omega)(0)\).
+Let \(k_c=\rho_c'(0)>0\). Integrating \eqref{eq:logflux} from zero gives
+the exact map in this chart,
+\[
+  \mathcal T v(q)=\frac{1}{W_2(q)}
+  \left[\log\frac{k_c y}{\rho_c(y)}
+     +\log\frac{\lambda}{2d(y)}
+     +\int_{-\infty}^{q}\bigl(\lambda/d(e^t)-2\bigr)\,\dd t\right].
+\]
+The cancellation \(\lambda/d-2=2(m-M)/d\) makes this integral convergent.
+In log coordinates both computations integrate
+\(k(v)=e^v\log\coth(|v|/2)/\pi\).
+The constant step in its right tail contributes to the moment \(M\).
+
+\paragraph{An a posteriori estimate.}
+Write \(F=I-\mathcal T\) and recenter at the appropriate reference.
+Let a preconditioner \(B\) satisfy \(\|BF(0)\|\le Y\),
+\(\|I-BF'(0)\|\le Z\), and let \(C\ge\|B\|\sup_{\|u\|\le r}\|F''(u)\|\).
+The two tests
+\begin{equation}
+   Y+Zr+\tfrac12 Cr^2<r,\qquad Z+Cr<1 \label{eq:radii}
+\end{equation}
+imply that \(u\mapsto u-BF(u)\) contracts the closed ball into itself.
+Here \(B\) is invertible for CCF1 by construction. For CCF2,
+\(BF'(0)\) is invertible by \(Z<1\), so \(B\) is onto. As an identity
+plus finite-rank operator it has index zero and is also injective.
+Thus the fixed point solves the original flux equation.
+
+For CCF1, with \(K=\mathcal T'(g_c)\), use \(E\) to extract weighted
+\emph{outputs} at 2,703 retained coordinates, including the asymptotic
+logarithmic slope, and \(P\) to interpolate them with \(EP=I\).
+The inverse used in \eqref{eq:radii} is
+\[
+ B=(I-PEK)^{-1}=I+P(I-EKP)^{-1}EK .
+\]
+The retained inverse is checked with a dyadic approximate inverse. Signed
+row integrals bound its composition with \(EK\) and with \(EK(I-PE)K\).
+A separate bound on \((I-PE)K\) holds between the retained targets
+for every bounded input. For CCF2 the corresponding preconditioner is
+\(B=I+S H_0 L_0^{\rm hat}\), where \(L_0^{\rm hat}\) takes normalized
+triangular averages at 1,935 coarse nodes, \(H_0\) is a stored dyadic
+matrix and \(S\) interpolates in log position with prescribed exterior
+continuations. The checker integrates the absolute value of the
+\emph{combined} signed kernel of \(I-BF'(0)\). This bounds arbitrary
+continuous inputs, including inputs varying between every pair of nodes.
+Its 2,229 finite output targets and both limiting functionals give a bound
+\(0.581155\) for the checked rows. Output interpolation costs less than
+\(0.119865\), and omitted source tails less than \(0.0000351\).
+All integrals across the kernel pole include its logarithmic primitive or
+a bound for the singular quadrature error.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcc}
+\toprule & CCF1 & CCF2\\ \midrule
+Upper bound for \(Y\) & \(2.409\,10^{-8}\) & \(3.160\,10^{-13}\)\\
+Upper bound for \(Z\) & \(0.350665\) & \(0.701054\)\\
+Preconditioner norm upper bound & \(19.349\) & \(294.327\)\\
+Tested radius \(r\) & \([4.09080672869127,4.09080672869129]\,10^{-8}\)
+                         & \(2.23\,10^{-12}\)\\
+Upper bound for image radius & \(3.851\,10^{-8}\)&\(1.881\,10^{-12}\)\\
+Upper bound for Lipschitz constant & \(0.354399\)&\(0.702242\)\\
+Weighted density error upper bound & \(1.017\,10^{-6}\)&\(4.738\,10^{-11}\)\\
+\bottomrule
+\end{tabular}
+\caption{Whole-line radii tests. The CCF1 radius is specified by an enclosure of
+the radius used in the computation. Density errors use the weight
+\(b(y)=\min(y,y^{-1/2})\), with \(\|\rho-\rho_c\|_b=\sup|\rho-\rho_c|/b\).}
+\label{tab:radii}
+\end{table}
+
+Table~\ref{tab:radii} gives outward bounds for both tests. The moment
+\eqref{eq:kernel} evaluated over the resulting profile enclosures yields
+the exponents of Theorem~\ref{thm:main}. A separate CCF2 evaluation of
+\eqref{eq:flux} at six regular locations gives
+\(0.4713242276656<\lambda<0.4713242278638\). Most importantly for the
+spectrum, the CCF2 density error is strictly below the \(10^{-10}\) tube
+radius used in the energy and localization estimates.
+
+\paragraph{Regularity and the two ends.}
+The enclosure gives positive \(d\) throughout. For the density envelope
+\(b\), \eqref{eq:kernel} gives \(m-M=O(y)\) at zero and
+\(m=O(y^{-1/2})\) at infinity. Hence the corrections to the limiting
+powers in \eqref{eq:logflux} are integrable in \(\dd y/y\);
+\(\rho/y\) and \(y^{1/(1+\lambda)}\rho\) have finite positive limits
+at their respective ends. To start the smoothness argument, the \(L^1\)
+translation modulus of \(k\) (the norm of the translated difference)
+is \(O(\delta(1+|\log\delta|))\). This follows by extracting its constant
+step and splitting at distance \(2\delta\) from its logarithmic pole.
+The flux formula transfers the modulus to \(\log\rho\) on comparable
+scales. The linear envelope at the origin then makes the odd extension
+locally \(C^\gamma\) for \(0<\gamma<1\). Local Hilbert transform estimates
+preserve \(C^{k,\gamma}\). The expression for \(\log(\rho/y)\) contains
+\(\int_0^1 (v(ty)-v(0))\,\dd t/t\) for \(v=\lambda/d\), which preserves
+this regularity by subtraction at order zero and differentiation for
+higher orders. The equation \(\Omega'=(\Omega/y)(h-1)/d\) now gains a
+derivative through the origin. Iteration proves smoothness. On rescaled
+annuli \(y\asymp R\), apply the same argument to \(R^\alpha\Omega(Rt)\),
+\(\alpha=(1+\lambda)^{-1}\). Outside an enlarged annulus the majorant
+\(|t|^{-\alpha}\) is integrable at zero and integrable against the Hilbert
+kernel at infinity. This gives uniform local derivative bounds at each
+order and the differentiated tails \(O(y^{-\alpha-j})\) at order \(j\).
+
+\section{The physical weighted odd generator}\label{sec:generator}
+For a perturbation \(f\) let \(V_f'=\HH f\) and \(V_f(0)=0\).
+Linearization in similarity time at either exact background gives
+\begin{equation}
+ Lf=(h-1)f-D f'+\Omega\HH f+\Omega' V_f . \label{eq:lin}
+\end{equation}
+Spatial dilation and variation of \(T\) give
+\(S=y\Omega'\) and \(T_1=\Omega+(1+\lambda)S\), with
+\(LS=0\) and \(LT_1=T_1\). Put \(W=\Omega-S\) and \(h_0=h(0)=1+\lambda/2\).
+Then \(W'(0)=0\), \((\HH S)(0)=0\), \((\HH W)(0)=h_0\). On
+smooth lifted perturbations the quotient has the representative
+\[
+ Qf=f-\frac{f'(0)}{\Omega'(0)}S-\frac{(\HH f)(0)}{h_0}W.
+\]
+The physical space implements the endpoint conditions in this formula.
+With \(\sigma=11/20\), set
+\begin{equation}
+ \begin{gathered}
+ w=y^2(1+y^2)^{-(2+\sigma)/2},\qquad \dd\tau=\dd y/D,\\
+ X=L^2((0,\infty),w^{-2}\dd\tau),\qquad Y=\{f\in X:(\HH f)(0)=0\}.
+ \end{gathered}\label{eq:space}
+\end{equation}
+A half-line function is extended oddly for the Hilbert transform. The
+functional \((\HH f)(0)=-(2/\pi)\int_0^\infty f(t)\,\dd t/t\) is bounded
+on \(X\). Let \(Q_0f=f-(\HH f)(0)W/h_0\). The physical generator is
+\(L_{\rm ph}=Q_0L\) on \(Y\), with domain \(f\in Y\),
+\(f/w\in H^1(\R,\dd\tau)\). This domain imposes \(f=o(y^2)\) at zero.
+For smooth odd perturbations it removes the linear origin trace.
+Both \(\sigma<\alpha=(1+\lambda)^{-1}\) and \(\sigma>1/2\) enter the
+domain estimates.
+
+\paragraph{Fredholm property.}
+Here is why counting eigenvalues suffices in the stated half-plane.
+Use the equivalent transport weight \(\widetilde w=\rho\vartheta\), with
+\(\vartheta=y(1+y^2)^{(\alpha-\sigma-1)/2}\). Its ratio to \(w\) and
+the reciprocal are bounded with bounded log derivatives by the preceding
+endpoint estimates. In this chart \(A f=(h-1)f-D f'\) conjugates to
+\(-\partial_\tau-D\vartheta'/\vartheta\). Its damping satisfies
+\(D\vartheta'/\vartheta\ge(\inf d)(\alpha-\sigma)>0\), giving a shift
+resolvent on a neighborhood of \(\{\re z\ge0\}\).
+On \(Y\) the nonlocal terms equal
+\[
+ K_{\rm reg}f=\Omega(\HH f-(\HH f)(0))+
+                    \Omega'(V_f-y(\HH f)(0)).
+\]
+For a unit vector in \(X\), subtracting the origin moment and splitting
+the odd Hilbert integral at \(r/2\) and \(4r\) gives on \(y\in[r,2r]\)
+\[
+ \|\HH f-(\HH f)(0)\|_{L^2([r,2r])}
+           =O(r^{5/2}\sqrt{1+|\log r|})\qquad(r\downarrow0).
+\]
+Indeed the comparable-scale part uses \(L^2\) boundedness of \(\HH\)
+and \(\|f\|_{L^2([r/2,4r])}=O(r^{5/2})\). The exterior kernel has
+absolute bound \(C r^2/t^3\), and Cauchy--Schwarz against the density
+weight gives the square-root logarithm. Integration gives
+\(V_f-y(\HH f)(0)=O(y^3\sqrt{1+|\log y|})\). Multiplication by
+\(\Omega,\Omega'\) makes both output tails uniformly small in \(X\).
+At infinity use \(|V_f(y)|\le\sqrt y\|\HH f\|_2\) and \(\sigma<\alpha\).
+The transport resolvent followed by the embedding \(X\hookrightarrow
+L^2(\dd y)\) is compact by interior Rellich compactness and
+\(w^2D\to0\) at both ends. Consequently the regularized perturbation
+after the resolvent is compact, by interior \(L^2\) boundedness of
+\(\HH\) and the end estimates. The phase correction is finite rank
+and its transport moment is bounded by integration by parts. The
+extension \(Q_0(A+K_{\rm reg})\) on \(X\) therefore has Fredholm
+index zero near the closed right half-plane and a resolvent for large
+positive real \(z\). Its range is in \(Y\) and its induced action on
+\(X/Y\) is zero. Restriction to \(Y\) preserves the Fredholm index
+also at zero by the finite-dimensional block decomposition. Analytic
+Fredholm theory gives isolated spectral points of finite algebraic
+multiplicity in this region. For comparison, in unweighted odd \(L^2(\dd y)\) the limiting origin transport admits an
+approximate spectral line \(\re z=3\lambda/4\). Localizing plane waves
+in \(\log y\) arbitrarily far to the left yields this line.
+
+\section{Dissipation and the global count}\label{sec:index}
+For a physical vector set \(I(y)=\int_0^y f(t)\,\dd t\) and introduce
+the displacement \(u=I/\Omega\). Integration of \eqref{eq:lin} and
+\eqref{eq:flux} give
+\begin{equation}
+ \int_0^y Lf=\lambda I-Df+\Omega V_f,\qquad
+ \mathcal D u=-D u'+D'u+\HH(\Omega u). \label{eq:displacement}
+\end{equation}
+The physical moment is \(\ell_0 u=\int_0^\infty\rho u\,\dd y/y^2=0\),
+since \(2\ell_0 u/\pi=(\HH f)(0)\). The image of \(W\) in displacement
+is \(u_W=2D/\lambda-y\). Thus the physical displacement action is
+\(\mathcal L u=\mathcal D u-u_W\ell_0(\mathcal D u)/\ell_0(u_W)\).
+This representation permits a quadratic form with prescribed negative
+index and a strictly dissipative derivative.
+
+Choose a positive rational weight \(p(y)=r(y^2)/y\). Denote the base
+norm by \(\|u\|_p^2=\int\rho p|u|^2\), and use bounded moment
+observations built from \(\ell_a u=\int\rho u/(y^2+a)\,\dd y\) and
+their real and imaginary parts. The coefficient fixtures specify the
+poles and the real symmetric matrix \(X_0\) in each metric
+\[
+    [u,u]_G=\|u\|_p^2+\ell(u)^*X_0\ell(u).
+\]
+There are two finite-dimensional computations here. For the inertia,
+the Gram of the moment observations is integrated after projecting out
+\(\ell_0\). Off the observation span the metric is the identity. On this
+span a finite congruence of its interval Gram bounds the dimensions of
+positive and negative subspaces. For the energy derivative, integration
+by parts in the transport term produces the local multiplier
+\[
+ a_p=d_q+\lambda/2+d(1/2+x r'(x)/r(x)),\qquad x=y^2,\quad q=\log y .
+\]
+Subtract the zero moment inside the Hilbert integral before symmetrizing.
+The nonlocal kernel in the quadratic form is then
+\[
+  -\frac1{\pi x t}\frac{x^2r(x)-t^2r(t)}{x-t},\qquad t=z^2 ,
+\]
+against \(\rho(y)\rho(z)\,\dd y\,\dd z\). Partial fractions separate
+the two variables into finitely many products. This order of subtraction
+also handles a cubic pole of \(r\) at zero. The derivative of the
+finite-rank correction uses the same moment identities. Completing
+squares gives finite row operators \(F_+,F_-\) and a positive
+damped base norm \(\|\cdot\|_A\) such that
+\[
+ \re[\mathcal L u,u]_G=-\|u\|_A^2+\|F_+u\|^2-\|F_-u\|^2 .
+\]
+With real matrices \(P_0,Q_1\) and a column \(v_0\) from each certificate,
+put \(R=P_0F_+-Q_1F_--v_0\ell_0\).
+The verified matrix inequality
+\[
+   P_0P_0^*-Q_1Q_1^*-RR^*>0
+\]
+uses the damped norm for the adjoint. It makes \(P_0\) invertible and
+\(\|[P_0^{-1}Q_1,P_0^{-1}R]\|<1\). On the physical slice this
+bounds \(\|F_+u\|^2\) by a strict factor times
+\(\|F_-u\|^2+\|u\|_A^2\).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\toprule &CCF1&CCF2\\\midrule
+Real observation coordinates&35&47\\
+Interior cells in the energy integration&10,560&14,015\\
+Lower bound for the Gram difference margin&0.6398&0.80506\\
+Negative index on the physical slice&1&2\\
+Lower bound for the positive spectrum of \(G\)&\(1/8\)&0.4\\
+\bottomrule
+\end{tabular}
+\caption{Inertia and square-completion checks on the exact-profile enclosures.
+The Gram difference margins refer to the finite matrices in the verified
+coordinates.}
+\label{tab:index}
+\end{table}
+
+For each background the interval integration includes both rays and
+the variation of all coefficients within its certified uncertainty.
+On finite cells in \(y^2\), signed polynomial products are integrated
+before norm estimates are applied to the remainders. Root chains lie
+in the form domain. In detail, the causal integrated equation on the
+physical slice first gives \(f=O(y^{2+\eta})\), \(0<\eta<1\), at the
+origin after subtracting the zero moment. Then \(V_f/y=O(y^2)\) by
+splitting \eqref{eq:kernel} at \(2y\). Reinserting it in the integrated
+equation gives \(f=O(y^3)\), \(u=O(y^3)\). At infinity one obtains
+\(u=O(y(1+\log y)^N)\) for a chain of finite length. Differentiating the
+causal kernel for successive chain coefficients only introduces powers of
+the integration time. These bounds make the boundary terms in the energy
+identity vanish for the specified rational weights.
+
+\begin{lemma}\label{lem:index}
+If \(\re[\mathcal L u,u]_G<0\) for nonzero vectors in finite sums of
+root spaces with \(\re z\ge0\), the total algebraic multiplicity in
+\(\re z>0\) is bounded above by the negative index of \(G\). The
+imaginary axis is in the resolvent of the physical generator.
+\end{lemma}
+\begin{proof}
+An imaginary-axis eigenvector would give
+\(\re[\mathcal L u,u]_G=0\), and the Fredholm result rules out any
+remaining spectral point there. On any finite sum \(E\) of generalized
+eigenspaces in \(\re z>0\), put \(v(t)=e^{t\mathcal L|_E}u\).
+It tends to zero at \(-\infty\) even when polynomial factors occur in
+a Jordan block. Thus
+\(
+ [u,u]_G=2\int_{-\infty}^0\re[\mathcal L v(t),v(t)]_G\,\dd t<0
+\)
+for every nonzero \(u\in E\). The primitive map is injective, so
+\(\dim E\) cannot exceed the negative index.
+\end{proof}
+It remains to produce enough physical eigenvalues to attain these
+upper bounds. The local proofs use different information about the
+two stationary backgrounds.
+
+\section{Localization of the physical growing modes}
+\subsection{CCF1: one zero of the velocity pencil}
+Let \(\mathbb D=\{|\mu-0.365|<0.05\}\). Its closure misses the two
+symmetry eigenvalues. In the lifted equation \(Lf=\mu f\) put
+\[
+   \mathcal M f=V_f/y,\qquad v=f/\Omega,\qquad
+   j=I/\bigl(\lambda\textstyle\int_0^y\Omega\bigr),\qquad b_f=(\mathcal M f)/d .
+\]
+The integrated equations give \((\partial_\tau+\mu)j=b_f\),
+\(v=b_f+(\lambda-\mu)j\). For \(\re\mu>0\) the bounded solution at the
+origin is \(j=R_\mu b_f\), where
+\[
+  R_\mu b(\tau)=\int_{-\infty}^\tau e^{-\mu(\tau-t)}b(t)\,\dd t .
+\]
+Thus a bounded velocity \(m_f=\mathcal M f\) solves the analytic pencil
+\begin{equation}
+ m_f=K_\mu m_f,\qquad K_\mu m=\mathcal M\!
+       \left(\Omega[I+(\lambda-\mu)R_\mu](m/d)\right). \label{eq:pencil}
+\end{equation}
+The velocity integral smooths bounded inputs, with the same translation
+modulus used for stationarity and uniform limiting values at the two
+ends. With the decaying profile coefficient this gives compactness on the
+space of continuous velocities on the compactified log line.
+The lift from the quotient is unique because \(L-\mu\) is invertible
+on the two-dimensional symmetry space throughout this disk. Conversely
+the transport formula reconstructs \(f\) from a velocity solution.
+At zero it first gives \(f=Ay+O(y^2)\). Subtracting a smooth linear
+trace and splitting the kernel at \(2y\) improves the remainder to
+\(O(y^3(1+|\log y|))\). At infinity \(f=O(y^{-\alpha})\).
+Removing the two phases places the lift in the physical domain.
+The same bounds apply to Taylor coefficients in \(\mu\) since polynomial
+factors in the causal kernel remain integrable. Hence the correspondence
+preserves root chains and algebraic multiplicities.
+
+For clarity, the count on \(\mathbb D\) has three steps.
+First, a retained 2,162-dimensional Taylor polynomial
+\(A_m(w)\), \(w=(\mu-0.365)/0.05\), of degree five is stabilized by one
+rank-one correction \(S_m=A_m+b\ell^*\). A polynomial inverse
+certificate for \(S_m\) is valid on the closed disk. By the determinant
+lemma it suffices to count the zeros of \(g=1-\ell^* S_m^{-1}b\).
+The verified linear term on \(|w|=1\) exceeds \(0.04243958\), while
+the remaining terms including the scalar approximation error total less
+than \(0.00830765\). Rouch\'e's theorem gives one zero of the finite
+polynomial, counted algebraically.
+
+Second, let \(A=I-EK_\mu P\) use exact integration and the enclosed
+stationary profile, with \(EP=I\) for the trace restriction and
+interpolation. Put \(J=(I-PE)K_\mu\). The boundary verifier checks a
+dyadic Laurent polynomial \(C(w)\) simultaneously on the straight
+homotopy \(A_t=(1-t)A_m+tA\), and on the discarded spatial response:
+\begin{align*}
+ z&=\sup_{|w|=1,\,0\le t\le1}\|I-C(w)A_t\|<0.201427,\\
+ e&=\sup_{|w|=1}\|J\|<0.017124,\qquad
+ n=\sup_{|w|=1}\|C(w)EK_\mu J\|<0.467722 .
+\end{align*}
+These estimates include the Taylor remainder, singular kernel,
+profile uncertainty and arbitrary spatial inputs. They invert every
+retained \(A_t\) on the contour. Furthermore
+\[
+ \|(I-PEK_\mu)^{-1}J\|\le e+n/(1-z)<0.602821
+\]
+using the unrounded intervals. Consequently
+\(I-PEK_\mu-tJ\) stays invertible there. Its total characteristic multiplicity inside the disk is constant by the operator argument principle \cite{gohberg} applied along the homotopy in \(t\). At \(t=0\) the
+finite-rank reduction gives the count for \(A\); at \(t=1\) it gives the
+count for the continuum pencil \eqref{eq:pencil}. Conjugation makes the
+unique eigenvalue real and simple.
+
+Third, its Riesz projector \(\Pi\) sharpens the enclosure. The full
+boundary inverse for \(I-K_\mu\) has norm \(<264.459\); the integrated
+velocity error of a trial eigenfunction \(f_0\) with trial rate
+\(\mu_0=0.3652499727385671\) is \(<7.817359\,10^{-6}\).
+Multiplying these upper bounds bounds
+\(H=\sup_{\partial\mathbb D}
+\|\mathcal M[(\mu-\mu_0)(\mu-L)^{-1}f_0-f_0]\|\).
+Integration around the contour of this difference, first divided
+by \(\mu-\mu_0\) and then without division, gives, with
+\(c=0.365\), \(r=0.05\),
+\[
+ \|\mathcal M\Pi f_0\|\ge\|\mathcal M f_0\|-rH/(r-|\mu_0-c|),
+ \qquad
+ |\mu_*-\mu_0|\,\|\mathcal M\Pi f_0\|\le rH .
+\]
+The projected velocity exceeds \(0.1700982\) in norm. The resulting
+enclosure is the first growth interval of Theorem~\ref{thm:main}.
+Lemma~\ref{lem:index} and the first column of Table~\ref{tab:index}
+exclude further physical growth.
+
+\subsection{CCF2: two disks from the negative plane}
+Choose two displacements \(u_i\) of the form
+\(y\sum_a c_a y^2/(y^2+a)\) with real-valued sums. The reference pole
+in each trial enforces \(\ell_0 u_i=0\) on the exact profile by evaluating
+the moments \(h_a=(2/\pi)\int_0^\infty t\rho(t)/(t^2+a)\,\dd t\).
+Partial fractions in the odd Hilbert transform and the identities for
+\(D'\) express \(\mathcal D u_i\) in these moments and the drift.
+For instance, for any phase-constrained trial of this form,
+\[
+ \frac{\mathcal D u}{y}=
+   \sum_a c_a\,\frac{y^2}{y^2+a}
+     \left(1+\lambda-d-h_a-\frac{2da}{y^2+a}\right).
+\]
+Projection along \(u_W\) gives \(\mathcal L u\).
+The two stored trial frequencies are \(\nu_1\approx0.3412725381\) and
+\(\nu_2\approx0.7232983859\). The residuals
+\(e_i=(\mathcal L-\nu_i)u_i\) have base norms below
+\(7.768\,10^{-6}\) and \(5.686\,10^{-6}\), respectively.
+An interval Gram computation for \((u_1,u_2,e_1,e_2)\) integrates
+7,878 finite cells and both exterior rays over the full profile tube.
+
+Let \(E=\operatorname{span}\{u_1,u_2\}\), on which the signed Gram is
+negative definite, and let \(F=E^{[\perp]}\). Use \(-G\) on \(E\)
+and \(G\) on \(F\) as inner products. In orthonormal coordinates on \(E\)
+write the physical action as
+\[
+ \mathcal L=\begin{pmatrix}A&B\\ C&D_F\end{pmatrix},\qquad
+ a_0=\| (A+A^*)/2\|,\quad c_0=\|C\|.
+\]
+The projection onto \(E\) acts boundedly on the original density space.
+Indeed Cauchy--Schwarz applied to \(\int_0^y f\) gives \(O(y^3)\) at zero
+and \(O(y^{1-\sigma})\) at infinity for unit \(f\in X\).
+The displacement is therefore bounded into the CCF2 base energy since
+\(r(x)\asymp x^{-2}\) at zero, \(r(x)\asymp x^{-1}\) at infinity,
+and \(2\sigma>\alpha\). The trial densities \((\Omega u_i)'\)
+lie in the physical domain. The lower-left block is thus a finite-rank
+perturbation on that domain, and switching it off preserves Fredholm
+index zero. The root-chain endpoint estimates extend to the perturbed
+operator because the added forcing consists of smooth trial fields
+with the prescribed endpoint behavior.
+
+Let \(s_0>0\) be the leftmost real part of a disk.
+Write \(-\re(D_Fv,v)\ge\gamma\|v\|^2\), with \(\gamma\ge0\).
+A sufficient test is
+\begin{equation}
+  \min_{z\in\partial\mathbb D}s_{\min}(z-A)>
+       \frac{c_0^2}{s_0+\gamma}+c_0\sqrt{a_0/s_0}. \label{eq:disk}
+\end{equation}
+To prove this, multiply the lower-left block by \(t\in[0,1]\).
+For a putative boundary eigenvector \((x,v)\), the lower row gives
+\(\|v\|\le tc_0\|x\|/(s_0+\gamma)\) and
+\(-\re(D_Fv,v)\le t^2c_0^2\|x\|^2/(4s_0)\).
+Dissipation of the original operator on \(\operatorname{span}\{(e,0),(0,v)\}\)
+then gives, for unit \(e\in E\),
+\[
+ |(Bv,e)-(v,Ce)|^2\le4\re(Ae,e)[-\re(D_Fv,v)] .
+\]
+The upper eigenvector equation contradicts \eqref{eq:disk}. Fredholm
+index zero implies boundary invertibility for all \(t\). At \(t=0\)
+the lower row forces the \(F\) component to vanish, successively along
+every root chain, so the enclosed algebraic count equals that of \(A\).
+
+In the computation let \(U=(u_1,u_2)\), \(E_r=(e_1,e_2)\), and take
+\(R^*R=-U^*GU\). The signed Gram gives
+\[
+ A=R\operatorname{diag}(\nu_1,\nu_2)R^{-1}+P_1,\qquad
+ P_1=-R^{-*}U^*GE_r R^{-1},\qquad
+ C^*C=R^{-*}E_r^*GE_r R^{-1}+P_1^*P_1 .
+\]
+The same Gram bounds keep each circle invertible when \(P_1\) is turned
+on in the two-dimensional matrix. Thus \(A\) has one eigenvalue per
+disk counted with multiplicity. The radii and corresponding positive
+margins in \eqref{eq:disk} are
+\[
+ \begin{array}{ccc}
+ \text{center (rounded)}&\text{radius}&\text{lower bound on margin}\\\hline
+ 0.3412725381&0.0028&0.0000614\\
+ 0.7232983859&0.0022&0.0000424 .
+ \end{array}
+\]
+Conjugation makes each exact eigenvalue real and algebraically simple.
+The second column of Table~\ref{tab:index} and Lemma~\ref{lem:index}
+now exhaust the open right half-plane. This proves
+Theorem~\ref{thm:main}.
+
+\section{Reproducing the certificates}
+The companion repository's \file{README.md} gives the environment,
+commands, input files and verification stages. Its entry points are
+\file{scripts/replay_ccf1.py} and \file{scripts/replay_ccf2.py}. Two aggregate records in
+\file{docs/benchmarks/} are \file{ccf_whole_line_cpu.json} for CCF1 and
+\file{ccf2_stationary_contraction.json} for CCF2. They record outward
+enclosures and identify coefficient files by digest. There are three
+logically separate operations.
+\begin{enumerate}
+\item The coefficient files specify trial densities, approximate inverses,
+trial modes and finite-rank metrics. Numerical fitting and matrix solves
+propose these objects. A residual at a finite set of sites concerns those
+objects alone.
+\item The verification routines enclose continuum inequalities for the
+specified coefficients. They use Arb ball arithmetic \cite{arb} for analytic
+expressions and singular integrals, together with explicit rounding
+allowances in the indicated floating-point matrix operations. Bounds for
+output interpolation, source variation, the infinite rays and the
+uncertainty in the exact profile enter the relevant operator norms.
+\item The final replays assemble these enclosures to test
+\eqref{eq:radii}, the retained and discarded spectral estimates, and the
+metric inequalities. Rechecking archived reductions and regenerating
+their input quadratures are distinct stages. For CCF1 the
+\texttt{records} stage checks the recorded values and links between
+them, while \texttt{stationary}, \texttt{disk} and \texttt{metric}
+regenerate the component estimates. For CCF2 \texttt{fast} combines
+the saved signed-row bounds with the final inclusion and spectral
+checks. Its \texttt{rows} and \texttt{spectrum} stages regenerate the
+stationary rows and spectral estimates, respectively. Their field-chart
+inputs and quadratures can be regenerated from the four fixed numerical
+witnesses with the \texttt{deep} stage in \file{docs/ccf2-replay.md}.
+\end{enumerate}
+The Lean~4 files under \file{lean/} check the rational Newton inequalities
+for both profiles, the CCF1 boundary homotopy estimate and the CCF2
+derivative budget and spectral tube. They also prove that the local disk
+counts exhaust the global index bound, given the analytic counting
+hypotheses. The command \texttt{make lean} checks the rounded rational
+inputs against the archived enclosures. The whole-line operator estimates
+are justified in the preceding sections and evaluated by the interval code.
+All profile and growth intervals in Theorem~\ref{thm:main} concern the
+exact inviscid equation in the declared odd realization.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ccf}
+A. C\'ordoba, D. C\'ordoba and M. A. Fontelos.
+Formation of singularities for a transport equation with nonlocal velocity.
+\emph{Ann. of Math.} (2) \textbf{162} (2005), 1377--1389.
+\href{https://doi.org/10.4007/annals.2005.162.1377}{doi:10.4007/annals.2005.162.1377}.
+\bibitem{eggers}
+J. Eggers and M. A. Fontelos.
+Selection of singular solutions in non-local transport equations.
+\emph{Nonlinearity} \textbf{33} (2020), 325--340.
+\href{https://doi.org/10.1088/1361-6544/ab4e0b}{doi:10.1088/1361-6544/ab4e0b}.
+\bibitem{wang1}
+Y. Wang, C.-Y. Lai, J. G\'omez-Serrano and T. Buckmaster.
+Asymptotic self-similar blow-up profile for three-dimensional axisymmetric
+Euler equations using neural networks.
+\href{https://arxiv.org/abs/2201.06780}{arXiv:2201.06780} (2022, revised 2023).
+\bibitem{wang2}
+Y. Wang et al.
+Discovery of unstable singularities.
+\href{https://arxiv.org/abs/2509.14185}{arXiv:2509.14185} (2025).
+\bibitem{wang3}
+Y. Wang, T. L\'eger, C.-Y. Lai and T. Buckmaster.
+Resolving sharp gradients of unstable singularities to machine precision via
+neural networks.
+\href{https://arxiv.org/abs/2511.22819}{arXiv:2511.22819} (2025).
+\bibitem{gohberg}
+I. C. Gohberg and E. I. Sigal.
+An operator generalization of the logarithmic residue theorem and the theorem of Rouch\'e.
+\emph{Math. USSR-Sb.} \textbf{13} (1971), 603--625.
+\href{https://doi.org/10.1070/SM1971v013n04ABEH003702}{doi:10.1070/SM1971v013n04ABEH003702}.
+\bibitem{arb}
+F. Johansson. Arb: efficient arbitrary-precision midpoint-radius interval arithmetic.
+\emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+\href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
+\end{thebibliography}
+\end{document}

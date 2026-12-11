@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these certificates."
+title: "Two unstable self-similar profiles for the inviscid Córdoba–Córdoba–Fontelos equation"
+authors:
+  - family-names: Grigoryants
+    given-names: Vardan
+    email: info@derivon.ai
+type: software

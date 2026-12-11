@@ -1,0 +1,15 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "left": "1/8",
+  "right": "131072",
+  "cells": 1226,
+  "degree": 80,
+  "bits": 384,
+  "numerator_remainder_tolerance": "[1.0000000e-18 +/- 3e-30]",
+  "small_y_tolerance": "min(tolerance,1e-23) through first transition ending at 0.315",
+  "left_G": "[1.01256727981103e-17 +/- 3.11e-32]",
+  "right_G": "[4.47001650488340e-17 +/- 7.92e-33]",
+  "integrated_correction": "[+/- 2.73e-15]",
+  "anchored_weighted_displacement_upper": "[2.69883724884903e-16 +/- 1.40e-31]",
+  "endpoint_displacement": "[+/- 2.69e-15]"
+}

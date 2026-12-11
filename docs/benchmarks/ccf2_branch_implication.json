@@ -1,0 +1,47 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "metric_sha256": "5a8e5c6d0cd56ca412124f16ff475a095764e9a66c0b6e13e980fe21d12d2033",
+  "trials_sha256": "bf61d175b42923716942d8ea60147df343bf1fae8252bdff69861dfaea1262e4",
+  "stationary_existence_verified": true,
+  "physical_realization": "odd weighted phase quotient, both symmetry directions removed",
+  "assumes_smooth_stationary_profile_in_density_tube": "1e-10",
+  "conditional_similarity_rate_interval": [
+    "[0.471324227555597745802748336292 +/- 6.05e-32]",
+    "[0.471324227973786434341793453246 +/- 2.46e-31]"
+  ],
+  "conditional_physical_unstable_algebraic_count": 2,
+  "conditional_counterclockwise_retained_winding_radius_64": 2,
+  "conditional_real_simple_growth_intervals": [
+    [
+      "[0.3384725381000000224319 +/- 4.31e-23]",
+      "[0.3440725381000000224319 +/- 4.31e-23]"
+    ],
+    [
+      "[0.7210983858999999515760 +/- 2.18e-23]",
+      "[0.7254983858999999515760 +/- 2.18e-23]"
+    ]
+  ],
+  "rounded_gram_disk_margins_lower": [
+    "[6.140639455093860040971e-5 +/- 2.30e-27]",
+    "[4.242984335769799057478e-5 +/- 1.43e-27]"
+  ],
+  "if_stationary_log_radius_at_most": "2.23e-12",
+  "corresponding_similarity_rate_error_upper": "[2.296429347957033320387e-11 +/- 3.55e-33]",
+  "stationary_inverse_defect_verified": true,
+  "stationary_inclusion_sha256": "0344f105c84ac10a92c65a9a5b9f7ff58e7cd84e651f5be84dc90350712d693c",
+  "similarity_rate_interval": [
+    "[0.4713242277537872694364 +/- 3.45e-23]",
+    "[0.4713242277755968433636 +/- 3.46e-23]"
+  ],
+  "physical_unstable_algebraic_count": 2,
+  "real_simple_growth_intervals": [
+    [
+      "[0.3384725381000000224319 +/- 4.31e-23]",
+      "[0.3440725381000000224319 +/- 4.31e-23]"
+    ],
+    [
+      "[0.7210983858999999515760 +/- 2.18e-23]",
+      "[0.7254983858999999515760 +/- 2.18e-23]"
+    ]
+  ]
+}

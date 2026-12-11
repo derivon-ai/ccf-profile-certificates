@@ -1,0 +1,37 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "signed_replays": [
+    {
+      "file": "ccf2_stationary_rows_coarse.jsonl",
+      "sha256": "fbc36ef9df4a8b4166a8e5b1b4f771f2addc9bfd1c47151d7488ac57a2b6758b"
+    },
+    {
+      "file": "ccf2_stationary_rows_refined.jsonl",
+      "sha256": "7ca6c85e7c8d0c344325df142138bd1a14aaab48e503cafc1314d7aecd466dff"
+    },
+    {
+      "file": "ccf2_stationary_rows_crosscheck.jsonl",
+      "sha256": "0c945042aa16a11226c7156d003b23d2c614fc29e283ddaa5a398aa3e56d25ac"
+    }
+  ],
+  "correction_sha256": "bf4a620274f95a137b37f10ddd5490796c1d105a83a562481b022ed8f5093c8d",
+  "mesh_sha256": "ae11ca7d835277623d459d4cc90abe4fb3b1d47da7757d548a4035ec2754fc6e",
+  "checked_rows": 2231,
+  "finite_source_row_upper": "[0.5811541322666019526721 +/- 4.71e-23]",
+  "source_error_upper": "[3.506603272726338686329e-5 +/- 3.08e-27]",
+  "output_interpolation_upper": "[0.1198646569728158468139 +/- 4.01e-23]",
+  "whole_line_inverse_defect_upper": "[0.7010538552721450628729 +/- 2.97e-23]",
+  "preconditioner_norm_upper": "[294.3262976663934940871 +/- 2.53e-20]",
+  "preconditioned_center_upper": "[3.159500529852594116352e-13 +/- 3.61e-35]",
+  "radius": "2.23e-12",
+  "image_radius_upper": "[1.880624291506542392920e-12 +/- 4.85e-34]",
+  "lipschitz_upper": "[0.7022414259128620952306 +/- 4.43e-23]",
+  "density_error_upper": "[9.976540247098504424093e-11 +/- 4.29e-33]",
+  "stationary_inclusion_verified": true,
+  "sharper_profile_log_radius_upper": "[1.058934164483861624435e-12 +/- 1.71e-34]",
+  "sharper_density_error_upper": "[4.737443637220122501425e-11 +/- 2.01e-33]",
+  "similarity_rate_interval": [
+    "[0.4713242277537872694364 +/- 3.45e-23]",
+    "[0.4713242277755968433636 +/- 3.46e-23]"
+  ]
+}

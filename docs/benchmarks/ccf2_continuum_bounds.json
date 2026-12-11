@@ -1,0 +1,67 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "whole_line_curvature_and_velocity_projection": {
+    "radius": "[1.00000000000000000000e-11 +/- 3e-36]",
+    "exact_center_rate": "[0.471324227764692056400 +/- 3e-26]",
+    "rate_first_variation_upper": "[10.2978894527221225129 +/- 4.46e-20]",
+    "drift_lower": "[0.0156249997598011081761 +/- 4.11e-23]",
+    "density_first_variation_upper": "[44.7378486416973292560 +/- 2.05e-20]",
+    "second_derivative_norm_upper": "[1809362.23652543229121 +/- 2.88e-15]",
+    "velocity_output_projection": [
+      {
+        "refinement": 1,
+        "error_upper": "[14.3020572224456836240 +/- 2.00e-20]"
+      },
+      {
+        "refinement": 2,
+        "error_upper": "[6.71270892010291759667 +/- 2.38e-21]"
+      },
+      {
+        "refinement": 4,
+        "error_upper": "[3.26556184695430447759 +/- 4.62e-21]"
+      },
+      {
+        "refinement": 8,
+        "error_upper": "[1.59278708796911312981 +/- 3.63e-21]"
+      },
+      {
+        "refinement": 16,
+        "error_upper": "[0.792476508435209445723 +/- 1.40e-22]"
+      },
+      {
+        "refinement": 32,
+        "error_upper": "[0.391928458673146565412 +/- 2.45e-23]"
+      },
+      {
+        "refinement": 64,
+        "error_upper": "[0.196386801955409379205 +/- 4.25e-22]"
+      }
+    ],
+    "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+    "origin_defect": {
+      "degree": 112,
+      "radius": "13/64",
+      "cut": "1/8",
+      "integration_cells": 128,
+      "density_div_y_abs_lower": "[0.1789750417005877720359 +/- 3.16e-23]",
+      "drift_lower": "[0.2355893445008426249746 +/- 1.43e-23]",
+      "log_flux_defect_L1_upper": "[6.817167803991850088090e-16 +/- 1.03e-40]",
+      "normalization_scale": "[0.9999999999999999985284 +/- 2.75e-23]"
+    }
+  },
+  "far_defect": {
+    "cutoff_power_of_two": 68,
+    "drift_lower": "[1.471324227764643905834 +/- 3.28e-22]",
+    "scaled_density_lower": "[1.105006608339217501033 +/- 3.50e-22]",
+    "weighted_log_flux_primitive_upper": "[1.347787820622149042137e-15 +/- 4.42e-37]",
+    "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa"
+  },
+  "dissipative_scaling": {
+    "alpha": "13/20",
+    "conditional_exp_decay_exponent": "[0.043639252 +/- 2.96e-10]"
+  },
+  "whole_line_profile_verified": false,
+  "physical_eigenvalues_enclosed": false,
+  "continuum_unstable_count_verified": false,
+  "dissipative_blowup_verified": false
+}

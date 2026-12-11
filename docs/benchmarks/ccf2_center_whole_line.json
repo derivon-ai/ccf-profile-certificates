@@ -1,0 +1,59 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "whole_line_unpreconditioned_norm_lower": "[5.80733980972693819619e-14 +/- 1.02e-35]",
+  "whole_line_unpreconditioned_norm_upper": "[1.07410203519216500529e-13 +/- 2.08e-34]",
+  "pieces": [
+    {
+      "left": "0",
+      "right": "1/8",
+      "sup_upper": "[5.14509969230033332216e-16 +/- 3.38e-37]",
+      "endpoint": "[3.7e-16 +/- 2.83e-18]"
+    },
+    {
+      "left": "1/8",
+      "right": "131072",
+      "sup_upper": "[6.42710468584195555854e-16 +/- 2.91e-38]",
+      "endpoint": "[+/- 3.07e-15]"
+    },
+    {
+      "left": "131072",
+      "right": "262144",
+      "sup_upper": "[2.84989936554538277556e-16 +/- 4.42e-37]",
+      "endpoint": "[+/- 3.28e-15]"
+    },
+    {
+      "left": "262144",
+      "right": "295147905179352825856",
+      "sup_upper": "[1.07410203519216500529e-13 +/- 2.08e-34]",
+      "endpoint": "[2.80e-12 +/- 4.70e-15]"
+    },
+    {
+      "left": "295147905179352825856",
+      "right": "infinity",
+      "sup_upper": "[5.95329968270928495595e-14 +/- 3.87e-35]"
+    }
+  ],
+  "core_constant_extension_norm_upper": "[6.42710468584195555854e-16 +/- 2.91e-38]",
+  "conditional_full_center_norm_upper": "[6.81427001857504825099e-13 +/- 3.51e-34]",
+  "conditional_center_budget_met": true,
+  "assumed_preconditioner_norm": 300,
+  "assumed_inverse_defect": "0.4",
+  "sufficient_inverse_bounds": {
+    "spectral_tube": {
+      "radius": "2.23e-12",
+      "preconditioner_norm_limit_lower_at_zero_defect": "[1195.53375521980542007 +/- 4.31e-18]",
+      "preconditioner_norm_limit_lower_at_defect_point4": "[669.015515295736859342 +/- 4.41e-19]",
+      "inverse_defect_limit_lower_at_norm_300": "[0.680343955680588888585 +/- 9.16e-24]"
+    },
+    "profile_existence": {
+      "radius": "9.9e-12",
+      "preconditioner_norm_limit_lower_at_zero_defect": "[5265.59859422421355403 +/- 3.20e-18]",
+      "preconditioner_norm_limit_lower_at_defect_point4": "[3113.24058315138409225 +/- 4.59e-18]",
+      "inverse_defect_limit_lower_at_norm_300": "[0.922820194164472075621 +/- 3.44e-23]"
+    }
+  },
+  "conditional_profile_requires_injective_preconditioner": true,
+  "conditional_profile_radius_upper": "[1.14706878646013312225e-12 +/- 5.74e-34]",
+  "conditional_newton_lipschitz_upper": "[0.400622638883475405991 +/- 4.75e-22]",
+  "conditional_profile_rate_error_upper": "[1.18123875576345694927e-11 +/- 3.90e-32]"
+}

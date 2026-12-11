@@ -1,0 +1,6 @@
+name = "CCFCertificates"
+version = "0.1.0"
+defaultTargets = ["CCFCertificates"]
+
+[[lean_lib]]
+name = "CCFCertificates"

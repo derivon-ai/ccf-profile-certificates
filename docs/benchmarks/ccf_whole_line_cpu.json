@@ -1,0 +1,152 @@
+{
+  "replay_environment": {
+    "python": "3.11.0",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "python-flint": "0.9.0",
+    "OPENBLAS_NUM_THREADS": 1
+  },
+  "profile_fixture_sha256": "22a24e2ceabfedf891f0095c2f9b7cf84588276edcadcf0622c0d3b4a78554b7",
+  "mode_fixture_sha256": "040fd7d0ebdbb9c5a14f3a90085c5b384fa5b56c663c54c13ea35bb4492eece9",
+  "profile": {
+    "gauge": "Omega(1/2) = -1/20",
+    "arb_bits": 160,
+    "source_refinement": 64,
+    "dyadic_inverse_sha256": "170a6a06ef3e711215c54659f1f28f02adbe368e334619dfb001cb466e896abe",
+    "newton_ball_radius_between": [
+      "4.09080672869127e-8",
+      "4.09080672869129e-8"
+    ],
+    "newton_image_radius_upper": "3.85064986571707e-8",
+    "lipschitz_upper": "0.354398460745529",
+    "lambda_open_interval": [
+      "0.60573337334936",
+      "0.60573402916168"
+    ],
+    "density_weighted_error_upper": "1.016571e-6",
+    "drift_error_upper": "3.425772e-7",
+    "rate_error_upper": "3.279062e-7"
+  },
+  "physical_real_endpoints": {
+    "parity": "odd",
+    "symmetry_rates_removed": [
+      0,
+      1
+    ],
+    "weight_sigma": "11/20",
+    "retained_dimension": 2162,
+    "source_refinement": 32,
+    "left": {
+      "mu": "0.315",
+      "continuum_degree": 1,
+      "homotopy_norm_upper": "0.484431"
+    },
+    "right": {
+      "mu": "0.415",
+      "continuum_degree": -1,
+      "homotopy_norm_upper": "0.383249"
+    }
+  },
+  "physical_complex_disk": {
+    "center": "0.365",
+    "radius": "0.05",
+    "algebraic_count": 1,
+    "eigenvalue_is_real": true,
+    "retained_dimension": 2162,
+    "source_refinement": 32,
+    "taylor_degree": 5,
+    "midpoint_coefficients_sha256": "c73e9c48084823f4587fccea966784d1e9c97baa25c609d5f4789e2bccb1c435",
+    "laurent_proposal_sha256": {
+      "-1": "c34410276dffbf7df0e4cd62d0a2db171aaa9ef9a96ef85d62a78620b909c57d",
+      "0": "184acd390654893bda6c2879ebdff46e18c7798fa0ba8f7ec59e991e6ef7723c",
+      "1": "5a80397c2bc639bcc67c111bb739fefcd9b44be2bc7912f4555892e53bf01371",
+      "2": "f23f0763a22b1371f8fbbade694b7ed3e9a13c5eb5a2867399a96f91641c033b"
+    },
+    "spatial_and_taylor_error_upper": "0.002817203",
+    "exact_profile_transfer_upper": "0.000177532",
+    "rouche_linear_lower": "0.04243958",
+    "rouche_remainder_upper": "0.00830765",
+    "retained_defect_upper": "0.201426486547084",
+    "discarded_norm_upper": "0.017123568584297",
+    "signed_numerator_upper": "0.467721797817907",
+    "boundary_homotopy_upper": "0.602820177",
+    "unrestricted_signed_numerator_upper": "83.081805913782",
+    "continuum_velocity_inverse_upper": "264.458973",
+    "explicit_mode_growth_binary64": 0.3652499727385671,
+    "explicit_mode_velocity_norm_lower": "0.17217611844",
+    "projected_mode_velocity_norm_lower": "0.1700982",
+    "integrated_residual_velocity_upper": "7.817358212e-6",
+    "riesz_radius_upper": "0.000607699",
+    "mu_open_interval": [
+      "0.36464227",
+      "0.36585768"
+    ]
+  },
+  "global_half_disk": {
+    "radius": 64,
+    "discarded_block_inverse_upper": "1.801665",
+    "matching_determinant_winding": 1,
+    "exterior_energy": {
+      "proposal_sha256": "c37bd1f9bf880f6439ee26237dc08d38481e5cec2f36c22a7e3662b7c17e6348",
+      "log_cutoffs": [
+        -26,
+        62
+      ],
+      "cells_per_core_log_unit": 512,
+      "weighted_drift_derivative_error_upper": "5.915793e-6",
+      "error_norm_upper": "0.204927",
+      "adjoint_norm_upper": "45.095562",
+      "gain_at_64_upper": "0.909546",
+      "cutoff_upper": "56.719",
+      "exterior_excluded": true
+    },
+    "retained_dimension": 393218,
+    "boundary_orientation": "counterclockwise",
+    "imaginary_axis_in_resolvent": true,
+    "winding_method": "analytic retained Schur determinant, physical root-chain multiplicity, argument principle",
+    "exterior_energy_fine": {
+      "log_cutoffs": [
+        -26,
+        64
+      ],
+      "cells_per_core_log_unit": 4096,
+      "error_norm_upper": "0.139237",
+      "adjoint_norm_upper": "10.445200",
+      "gain_at_64_upper": "0.302444",
+      "cutoff_upper": "12.135"
+    }
+  },
+  "global_right_half_plane_count": 1,
+  "replay_transcript": "ccf_whole_line_replay.txt",
+  "global_displacement_metric": {
+    "proposal": "ccf_displacement_metric.json",
+    "proposal_sha256": "ce50989f9631ff5cac15229dbfc88e43273fe4fd61c3216b13205962facb287d",
+    "negative_index": 1,
+    "positive_metric_gap_lower": "0.125",
+    "cells_per_core_log_unit": 512,
+    "log_cutoffs": [
+      -26,
+      62
+    ],
+    "weighted_realization": "odd physical phase slice, sigma=11/20",
+    "positive_gram_difference_lower": "0.6398",
+    "certificate": "strict dissipation and one negative square",
+    "finite_cells": 10560,
+    "real_sensor_count": 35,
+    "gram_dimension": 38,
+    "metric_positive_congruence_margin_lower": "0.03805",
+    "metric_negative_test_upper": "-10.1658",
+    "residual_remainder_norm_upper": "0.028176",
+    "both_wings_squared_norm_upper": "1.419758e-14",
+    "refined_replay": {
+      "cells_per_core_log_unit": 768,
+      "finite_cells": 15840,
+      "negative_index": 1,
+      "positive_gram_difference_lower": "0.7326",
+      "residual_remainder_norm_upper": "0.027935",
+      "both_wings_squared_norm_upper": "1.419754e-14",
+      "retained_determinant_winding": 1
+    },
+    "replay_result": "ccf_global_replay.json"
+  }
+}

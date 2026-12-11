@@ -1,0 +1,12 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "coarse_nodes_sha256": "6945f01046f94ce32001293f7cc8dc4146be538d96203d2ac8df36420055c0a2",
+  "correction_sha256": "bf4a620274f95a137b37f10ddd5490796c1d105a83a562481b022ed8f5093c8d",
+  "normalized_hats": 1935,
+  "norm_upper": "[294.326297666393494087 +/- 7.48e-20]",
+  "outer_correction_gain_upper": "[0.182546239190218264653 +/- 4.97e-22]",
+  "center_image_upper": "[3.15950052985259411635e-13 +/- 1.64e-34]",
+  "log_density_radius": "[2.23000000000000000000e-12 +/- 3e-37]",
+  "admissible_defect_strict_lower": "[0.857724576569659684882 +/- 2.32e-22]",
+  "full_inverse_defect_verified": false
+}

@@ -1,0 +1,41 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "scope": "dyadic quadrature matrices",
+  "schur_power": 12,
+  "source_basis": "piecewise linear",
+  "proposal_sha256": "a37bee6ac076c31184f035143caff495a8480affe3fa03733e4deac8501735aa",
+  "continuum_schur_inverse_verified": false,
+  "checks": [
+    {
+      "cells": 1934,
+      "input_coordinates": 1935,
+      "rank": 1673,
+      "omitted_norm_observed": 0.00026204969983560525,
+      "lift_norm_observed": 154.8399859430725,
+      "extraction_norm_observed": 3.3180865027719157,
+      "iterated_lift_norm_observed": 154.8399859430725,
+      "signed_original_coordinates": {
+        "diagonal_row_bound_lower": "[1244.61138282244800579 +/- 1.70e-18]",
+        "diagonal_row_bound_upper": "[1244.61139758033405811 +/- 4.27e-19]",
+        "signed_preconditioner_norm_lower": "[294.326295060600634137 +/- 4.31e-19]",
+        "signed_preconditioner_norm_upper": "[294.326300271934181360 +/- 2.12e-19]",
+        "preconditioner_minus_identity_norm_upper": "[293.326300272945854569 +/- 3.90e-19]",
+        "tail_columns_preconditioner_minus_identity_norm_upper": "[0.277863864229183572577 +/- 4.87e-22]",
+        "first_tail_input": 1714,
+        "first_tail_log_node": 11.090354888959125,
+        "previous_to_threshold_nodes": 2,
+        "candidate_sha256": "a37bee6ac076c31184f035143caff495a8480affe3fa03733e4deac8501735aa"
+      },
+      "quadrature_matrix_sha256": "42a56ab6d4d585ce77b08fca76b45ea679fdc72b7551277a13affeab8a698409",
+      "dyadic_product_roundoff_upper": "[4.58286752169259716989e-7 +/- 3.35e-28]",
+      "dyadic_inverse_defect_upper": "[4.58301725909501837151e-7 +/- 4.86e-28]",
+      "dyadic_inverse_defect_lower": "0",
+      "proposal_norm_upper": "[695.562065345952695124 +/- 1.90e-20]",
+      "admissible_consistency_error_lower": "[0.00143768556613406295260 +/- 3.93e-24]",
+      "dyadic_power_assembly_error_upper": "[5.31505402373760220370e-9 +/- 2.66e-30]",
+      "dyadic_factor_inverse_defect_upper": "[4.15525168008574470834e-6 +/- 4.58e-27]",
+      "original_state_finite_defect_upper": "[0.00213485390856343641752 +/- 1.37e-24]",
+      "aligned_refinement": 1
+    }
+  ]
+}

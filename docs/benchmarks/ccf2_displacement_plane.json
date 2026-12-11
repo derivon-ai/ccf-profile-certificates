@@ -1,0 +1,18 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "metric_sha256": "5a8e5c6d0cd56ca412124f16ff475a095764e9a66c0b6e13e980fe21d12d2033",
+  "trial_sha256": "bf61d175b42923716942d8ea60147df343bf1fae8252bdff69861dfaea1262e4",
+  "conditional_density_radius": "1e-10",
+  "signed_trial_gram": [
+    [
+      "[-0.3749 +/- 3.83e-5]",
+      "[-0.2623 +/- 3.71e-5]"
+    ],
+    [
+      "[-0.2623 +/- 3.12e-5]",
+      "[-0.2513 +/- 5.56e-5]"
+    ]
+  ],
+  "determinant_lower": "0.02537181597043291428401655609345259015148916891796266383255077027678936821275534896358294645324349403381347656250000",
+  "negative_plane_dimension": 2
+}

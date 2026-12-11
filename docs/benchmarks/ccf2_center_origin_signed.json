@@ -1,0 +1,9 @@
+{
+  "cut": "1/8",
+  "signed_endpoint_lower": "[3.709195593502322533317e-16 +/- 4.72e-38]",
+  "signed_endpoint_upper": "[3.728267436928300673184e-16 +/- 3.43e-38]",
+  "remainder_upper": "[2.010904977992568576636e-20 +/- 4.54e-42]",
+  "total_signed_error_upper": "[9.535921683070985980005e-19 +/- 3.81e-41]",
+  "weighted_primitive_upper": "[5.145099692300333322163e-16 +/- 3.74e-38]",
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa"
+}

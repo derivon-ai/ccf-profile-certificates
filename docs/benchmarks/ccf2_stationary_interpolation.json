@@ -1,0 +1,12 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "coarse_log_nodes": 1935,
+  "finite_output_intervals": 2228,
+  "finite_interpolation_upper": "[0.11986465697281584681 +/- 3.86e-21]",
+  "origin_interpolation_upper": "[1.0204375973076509203e-10 +/- 3.81e-30]",
+  "infinity_interpolation_upper": "[1.3753100237496039789e-9 +/- 2.36e-29]",
+  "weighted_moment_upper": "[3.4245856647906709721 +/- 2.11e-20]",
+  "derivative_input_and_anchor_truncation_upper": "[1.1913999192491206913e-7 +/- 4.41e-27]",
+  "continuum_inverse_defect_verified": false,
+  "mesh_binary64_sha256": "ae11ca7d835277623d459d4cc90abe4fb3b1d47da7757d548a4035ec2754fc6e"
+}

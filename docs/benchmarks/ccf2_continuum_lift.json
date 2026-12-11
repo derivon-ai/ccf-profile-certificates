@@ -1,0 +1,25 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "schur_candidate_sha256": "a37bee6ac076c31184f035143caff495a8480affe3fa03733e4deac8501735aa",
+  "weighted_coordinates": 1935,
+  "actual_clipped_lift_norm_upper": "[294.326300272945854569 +/- 3.91e-19]",
+  "actual_clipped_center_norm_upper": "[2.96378858963085072342e-13 +/- 2.79e-34]",
+  "actual_unclipped_lift_norm_upper": "[294.326300272945854569 +/- 3.91e-19]",
+  "actual_unclipped_center_norm_upper": "[3.26169273097049104426e-13 +/- 8.01e-35]",
+  "native_finite_grid_defect_upper": "[0.00213485390856343641752 +/- 1.38e-24]",
+  "exterior_source_derivative_upper": "[8.03332781130107061945e-7 +/- 1.33e-28]",
+  "exterior_source_preconditioned_defect_upper": "[0.000236441965358000582595 +/- 2.66e-25]",
+  "continuum_inverse_defect_verified": false,
+  "admissible_defects": {
+    "spectral_tube": {
+      "radius": "2.23e-12",
+      "sufficient_strict_limit": "[0.866500896753716971988 +/- 1.58e-22]",
+      "unclipped_sufficient_strict_limit": "[0.853141966648800365672 +/- 5.83e-23]"
+    },
+    "profile_only": {
+      "radius": "9.9e-12",
+      "sufficient_strict_limit": "[0.967426654198876235066 +/- 2.48e-23]",
+      "unclipped_sufficient_strict_limit": "[0.964417521458071787381 +/- 2.48e-22]"
+    }
+  }
+}

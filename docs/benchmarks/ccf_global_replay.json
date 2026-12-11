@@ -1,0 +1,33 @@
+{
+  "profile_sha256": "22a24e2ceabfedf891f0095c2f9b7cf84588276edcadcf0622c0d3b4a78554b7",
+  "proposal_sha256": "ce50989f9631ff5cac15229dbfc88e43273fe4fd61c3216b13205962facb287d",
+  "cells_per_core_log_unit": 512,
+  "finite_cells": 10560,
+  "discarded_flux_inverse_upper": 1.8016644863716733,
+  "metric": {
+    "sensor_count": 35,
+    "negative_index": 1,
+    "positive_gap_lower": 0.125,
+    "positive_congruence_margin": "[0.03805377777793910109864527278145089449211133436722601994736026481566627463482 +/- 1.4e-81]",
+    "negative_quadratic_upper": "-10.16588604346195398640904233866777417460980359464883804321289062500000000000",
+    "reference_gram_margins": [
+      "[0.9999999999968426335854199624084944176768702944757549744281277526170015335083 +/- 7.82e-79]",
+      "[0.9999999999968418306193649943380041323660878394008477698662318289279937744141 +/- 3.75e-77]"
+    ],
+    "proposal_metric_values": [
+      -10.165889275646512,
+      0.16305378006065158,
+      0.5092526945001096
+    ]
+  },
+  "energy": {
+    "nominal_gram_largest_sampled": 4.767239100854357,
+    "remainder_norm_upper": 0.028175194814690843,
+    "wing_squared_norm_upper": 1.4197570986124444e-14,
+    "dominance_lower": 0.6398340269511745,
+    "true_energy_strictly_negative": true
+  },
+  "local_contour_algebraic_count": 1,
+  "global_unstable_algebraic_count": 1,
+  "retained_determinant_winding": 1
+}

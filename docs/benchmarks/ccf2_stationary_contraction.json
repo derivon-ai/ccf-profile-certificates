@@ -1,0 +1,42 @@
+{
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa",
+  "correction_sha256": "bf4a620274f95a137b37f10ddd5490796c1d105a83a562481b022ed8f5093c8d",
+  "metric_sha256": "5a8e5c6d0cd56ca412124f16ff475a095764e9a66c0b6e13e980fe21d12d2033",
+  "trial_sha256": "bf61d175b42923716942d8ea60147df343bf1fae8252bdff69861dfaea1262e4",
+  "finite_source_row_upper": "[0.5811541322666019526721 +/- 4.71e-23]",
+  "unresolved_output_transfer_upper": "[0.1198646569728158468139 +/- 4.01e-23]",
+  "truncated_source_transfer_upper": "[3.506603272726338686329e-5 +/- 3.08e-27]",
+  "whole_line_inverse_defect_upper": "[0.7010538552721450628729 +/- 2.97e-23]",
+  "stationary_existence_verified": true,
+  "log_density_radius": "[2.230000000000000000000e-12 +/- 1e-38]",
+  "stationary_solution_norm_upper": "[1.058982920774317261471e-12 +/- 8.82e-35]",
+  "newton_image_upper": "[1.880624291506542392920e-12 +/- 4.85e-34]",
+  "contraction_constant_upper": "[0.7022414259128620952306 +/- 4.43e-23]",
+  "density_error_upper": "[4.737661762374395993608e-11 +/- 1.25e-33]",
+  "similarity_rate_interval": [
+    "[0.4713242277537867673313 +/- 7.12e-24]",
+    "[0.4713242277755973454687 +/- 7.12e-24]"
+  ],
+  "independent_flux_rate_interval": [
+    "[0.4713242276656302621042 +/- 4.60e-23]",
+    "[0.4713242278637539180403 +/- 4.13e-24]"
+  ],
+  "real_simple_growth_intervals": [
+    [
+      "[0.3384725381000000224319 +/- 4.31e-23]",
+      "[0.3440725381000000224319 +/- 4.31e-23]"
+    ],
+    [
+      "[0.7210983858999999515760 +/- 2.18e-23]",
+      "[0.7254983858999999515760 +/- 2.18e-23]"
+    ]
+  ],
+  "weighted_odd_unstable_algebraic_count": 2,
+  "counterclockwise_retained_winding_radius_64": 2,
+  "signed_row_replay_sha256": [
+    "fbc36ef9df4a8b4166a8e5b1b4f771f2addc9bfd1c47151d7488ac57a2b6758b",
+    "7ca6c85e7c8d0c344325df142138bd1a14aaab48e503cafc1314d7aecd466dff"
+  ],
+  "interpolation_record_sha256": "2e1770f8ada3119d514bf86e85d45ee0f17f07349651ae52c343f3c80732c9b8",
+  "lift_record_sha256": "68d5d73b429ca45f9b7101b42b8ffa8dfefee50627c65ad6b31a974f9fb5e9e7"
+}

@@ -1,0 +1,16 @@
+{
+  "start": 17,
+  "end": 18,
+  "subdivisions": 16,
+  "degree": 40,
+  "n_moments": 96,
+  "bits": 256,
+  "unweighted_L1_upper": "[2.54857483787647477561e-15 +/- 2.70e-36]",
+  "weighted_primitive_upper": "[1.89556986908468708796e-16 +/- 3.70e-38]",
+  "signed_primitive_at_end": "[2.16536703e-16 +/- 7.24e-25]",
+  "signed_weighted_primitive_upper": "[4.53977862298896200072e-17 +/- 1.25e-38]",
+  "octave_L1_upper": {
+    "17": "[2.5485748378764747756e-15 +/- 1.27e-35]"
+  },
+  "fixture_sha256": "73d95ca37920f87c3f51eeb35a2125eba4bb0c300e08fd3f5a16a4ed93b0f4fa"
+}
